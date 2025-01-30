@@ -1,10 +1,10 @@
-=== Conditional Shipping and Payments for WooCommerce ===
+=== Codiepress Conditional Shipping and Payments for WooCommerce - Restrict shipping and payment methods based on conditions ===
 Contributors: codiepress, repon.wp, zahabul
 Tags: woocommerce, conditional shipping, conditional payments, payment gateways, hide shipping methods
 
 Requires at least: 5.0
-Tested up to: 6.7.1
-Stable tag: 1.0.0
+Tested up to: 6.7
+Stable tag: 1.0.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -32,12 +32,39 @@ Managing multiple shipping and payment options can often be overwhelming, both f
 
 ## Advanced Features of Conditional Shipping and Payment Method for WooCommerce Plugin:
 
-- **Cart-Based Conditions**: Create rules based on cart subtotal, weight, or the quantity of products. For example, offer free shipping only if the cart total exceeds a specific amount.
+- **Cart-Based Conditions**: Create rules based on cart subtotal, weight, volume, or the quantity of products. For example, offer free shipping only if the cart total exceeds a specific amount.
 - **Product-Specific Rules**: Hide or show methods based on product category, tags, or shipping class. Ideal for stores selling diverse product ranges with varying shipping requirements.
 - **Date-Based Restrictions**: Enable or disable specific options during sales events, holidays, or custom time periods.
 - **Location-Based Rules**: Adjust shipping and payment methods based on the customer's billing or shipping address, including country, state, and postal code.
 - **Customer-Specific Rules**: Offer exclusive options to specific customers or groups, such as VIPs or wholesale buyers.
 - **Order History Conditions**: Tailor options based on a customer’s previous orders. For instance, enable COD only for customers with a good track record.
+
+## Conditional Shipping Methods for WooCommerce
+The **Conditional Shipping and Payments for WooCommerce** plugin offers powerful features to create dynamic shipping rules tailored to your store's needs. With this plugin, you can hide or display specific shipping methods based on a variety of conditions, such as:
+
+- **Cart Content**: Restrict shipping options based on products, categories, or tags in the cart.
+- **Shipping Class**: Define shipping rules based on the shipping class of products.
+- **Customer Roles**: Offer exclusive shipping methods to specific user roles like wholesale customers or VIPs.
+- **Location-Based Rules**: Show or hide shipping methods based on billing or shipping address.
+- **Date-Based Conditions**: Activate specific shipping methods for promotions or limited-time offers.
+
+This flexibility ensures you can optimize shipping options for better customer experience and operational efficiency. Whether you want to create promotional shipping offers or streamline logistics, this plugin makes it easy to set up conditional shipping methods for WooCommerce.
+
+Download the plugin today and take full control of your WooCommerce store’s shipping methods!
+
+## Conditional Payment Methods for WooCommerce
+
+The **Conditional Shipping and Payments for WooCommerce** plugin allows you to hide or display payment methods based on flexible rules, ensuring a seamless and customized checkout experience. Key features include:
+
+- **Cart Subtotal Rules**: Enable or disable payment methods based on the total value of the cart.
+- **Product and Category Conditions**: Restrict payment options based on specific products, categories, or tags.
+- **Customer Roles**: Offer exclusive payment methods to certain user roles, like members or wholesale customers.
+- **Location-Based Restrictions**: Display payment methods based on the customer’s billing or shipping address.
+- **Date-Based Rules**: Activate or deactivate payment methods during specific time periods or promotions.
+
+By using conditional payment methods for WooCommerce, you can improve your checkout process, reduce abandoned carts, and provide a more tailored experience for your customers.
+
+Start optimizing your WooCommerce store’s payment options today with this powerful plugin!
 
 
 ## Use Cases of Conditional Shipping and Payment Method plugin
@@ -55,6 +82,9 @@ Managing multiple shipping and payment options can often be overwhelming, both f
 - **Compatible with WooCommerce Extensions**: Works smoothly with most popular WooCommerce extensions and payment gateways.
 
 This plugin is your all-in-one solution for managing conditional shipping and payments, giving you the tools you need to create a seamless, professional, and customer-friendly checkout experience.
+
+## Tags
+woocommerce conditional shipping, shipping rules for woocommerce, hide shipping methods woocommerce, conditional shipping rules, woocommerce shipping conditions, flexible shipping woocommerce, shipping restrictions woocommerce, cart-based shipping rules, woocommerce dynamic shipping, advanced shipping methods woocommerce, conditional shipping settings, hide woocommerce shipping based on cart, woocommerce shipping based on weight, woocommerce shipping by location, conditional free shipping woocommerce, woocommerce advanced shipping options, woocommerce conditional shipping and payments, conditional payment methods woocommerce, woocommerce payment restrictions, hide payment methods woocommerce, woocommerce shipping rules plugin, dynamic shipping and payments woocommerce, flexible payment methods woocommerce, shipping conditions for woocommerce, woocommerce conditional logic plugin, cart-based payment rules woocommerce, woocommerce hide payment gateways, advanced woocommerce shipping options, conditional payment rules woocommerce
 
 
 == Frequently Asked Questions ==
@@ -75,6 +105,9 @@ You can use the shipping or billing address condition to restrict for specific l
 For any issues or questions, please reach out through the support forum.
 
 == Changelog ==
+
+= 1.0.1 =
+* Added new volume condition type
 
 = 1.0.0 =
 * Initial release

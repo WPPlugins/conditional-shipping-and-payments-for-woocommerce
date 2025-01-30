@@ -54,6 +54,24 @@ final class Cart {
 	}
 
 	/**
+	 * Get total volume from cart
+	 * 
+	 * @since 1.0.1
+	 * @return float
+	 */
+	public function get_total_cart_volume() {
+		$cart = WC()->cart->get_cart();
+		$total_volume = 0;
+
+		foreach ($cart as $cart_item) {
+			$product_volume = Utils::get_volume_of_product($cart_item['data']);
+			$total_volume += $product_volume * $cart_item['quantity'];
+		}
+
+		return $total_volume;
+	}
+
+	/**
 	 * Cart condition filters
 	 * 
 	 * @since 1.0.0
@@ -64,14 +82,13 @@ final class Cart {
 			return $matched;
 		}
 
-		if (!in_array($condition['type'], array('cart:subtotal', 'cart:total_quantity', 'cart:total_weight', 'cart:coupons'))) {
+		if (!in_array($condition['type'], array('cart:subtotal', 'cart:total_quantity', 'cart:total_weight', 'cart:total_volume', 'cart:coupons'))) {
 			return $matched;
 		}
 
 		$operator = $condition['operator'];
 		$value_one = floatval($condition['value']);
 		$value_two = isset($condition['value_two']) ? floatval($condition['value_two']) : 0.00;
-
 
 		$compare_value = 0.00;
 		if ('cart:subtotal' === $condition['type']) {
@@ -84,6 +101,10 @@ final class Cart {
 
 		if ('cart:total_weight' === $condition['type']) {
 			$compare_value = WC()->cart->cart_contents_weight;
+		}
+
+		if ('cart:total_volume' === $condition['type']) {
+			$compare_value = $this->get_total_cart_volume();
 		}
 
 		$compare_value = apply_filters('conditional_shipping_and_payment/cart_compare_value', $compare_value, $condition);
@@ -160,7 +181,7 @@ final class Cart {
 	 * @return void
 	 */
 	public function common_templates() { ?>
-		<template v-if="['cart:subtotal', 'cart:total_quantity', 'cart:total_weight'].includes(type)">
+		<template v-if="['cart:subtotal', 'cart:total_quantity', 'cart:total_weight', 'cart:total_volume'].includes(type)">
 			<select v-model="operator">
 				<?php Utils::get_operators_options(array('equal_to', 'less_than', 'less_than_or_equal', 'greater_than_or_equal', 'greater_than', 'between', 'not_between')); ?>
 			</select>
@@ -212,7 +233,7 @@ final class Cart {
 			<option value="in_cart"><?php esc_html_e('In Cart', 'conditional-shipping-and-payments-for-woocommerce'); ?></option>
 
 			<?php foreach (Utils::get_product_taxonomies() as $taxonomy_data) : ?>
-				<option disabled><?php echo esc_html(sprintf(/* translators: %s for taxonomy label */ __('In %s (pro)', 'conditional-shipping-and-payments-for-woocommerce'), $taxonomy_data->label)); ?></option>
+				<option disabled><?php echo esc_html(sprintf(/* translators: %s for taxonomy label */__('In %s (pro)', 'conditional-shipping-and-payments-for-woocommerce'), $taxonomy_data->label)); ?></option>
 			<?php endforeach; ?>
 		</select>
 <?php

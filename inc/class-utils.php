@@ -172,6 +172,13 @@ class Utils {
 				'priority' => 20,
 				'label' => __('Total weight', 'conditional-shipping-and-payments-for-woocommerce'),
 			),
+
+			'cart:total_volume' => array(
+				'group' => 'cart',
+				'priority' => 25,
+				'label' => __('Total volume', 'conditional-shipping-and-payments-for-woocommerce'),
+			),
+
 			'cart:coupons' => array(
 				'group' => 'cart',
 				'priority' => 25,
@@ -426,6 +433,24 @@ class Utils {
 	}
 
 	/**
+	 * Get total volume of a product
+	 * 
+	 * @since 1.0.1
+	 * @return float
+	 */
+	public static function get_volume_of_product($_product, $quantity = 1) {
+		$length = $_product->get_length();
+		$width = $_product->get_width();
+		$height = $_product->get_height();
+
+		if (is_numeric($length) && is_numeric($width) && is_numeric($height)) {
+			return $length * $width * $height * $quantity;
+		}
+
+		return 0;
+	}
+
+	/**
 	 * Get total value of terms from cart
 	 * 
 	 * @since 1.0.0
@@ -434,28 +459,25 @@ class Utils {
 	public static function get_terms_total($taxonomy, $allow_terms = false) {
 		$term_totals = array();
 
-		foreach (WC()->cart->get_cart() as $item) {
-			$product = wc_get_product($item['product_id']);
+		foreach (WC()->cart->get_cart() as $cart_key => $item) {
+			$product = $item['data'];
 			$cart_item_terms = wc_get_product_term_ids($item['product_id'], $taxonomy);
 
 			foreach ($cart_item_terms as $term_id) {
-				if (is_array($allow_terms) && !in_array($term_id, $allow_terms)) {
+				if (is_array($allow_terms) && !in_array($term_id, $allow_terms) || isset($term_totals[$cart_key])) {
 					continue;
 				}
 
-				if (!isset($term_totals[$term_id])) {
-					$term_totals[$term_id] = array(
-						'line_subtotal' => 0,
-						'quantity' => 0,
-						'weight'   => 0,
-					);
-				}
+				$term_totals[$cart_key] = array(
+					'weight' => 0,
+					'quantity' => $item['quantity'],
+					'line_subtotal' => $item['line_subtotal'],
+					'volume' => self::get_volume_of_product($product, $item['quantity']),
+				);
 
-				$term_totals[$term_id]['line_subtotal'] += $item['line_subtotal'];
-				$term_totals[$term_id]['quantity'] += $item['quantity'];
-
-				if ($product->has_weight()) {
-					$term_totals[$term_id]['weight'] += $product->get_weight() * $item['quantity'];
+				$product_weight = $product->get_weight();
+				if (is_numeric($product_weight)) {
+					$term_totals[$cart_key]['weight'] = $product_weight * $item['quantity'];
 				}
 			}
 		}
