@@ -472,6 +472,7 @@ class Utils {
 					'weight' => 0,
 					'quantity' => $item['quantity'],
 					'line_subtotal' => $item['line_subtotal'],
+					'line_subtotal_tax' => $item['line_subtotal_tax'],
 					'volume' => self::get_volume_of_product($product, $item['quantity']),
 				);
 

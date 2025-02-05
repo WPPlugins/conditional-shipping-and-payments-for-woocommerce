@@ -37,6 +37,7 @@ final class Cart {
 		return array_merge($values, array(
 			'coupons' => [],
 			'value_two' => '',
+			'subtoal_with_tax' => false,
 			'cart_value_type' => 'in_cart',
 		));
 	}
@@ -93,6 +94,10 @@ final class Cart {
 		$compare_value = 0.00;
 		if ('cart:subtotal' === $condition['type']) {
 			$compare_value = (float) WC()->cart->get_subtotal();
+
+			if (isset($condition['subtoal_with_tax']) && true == $condition['subtoal_with_tax']) {
+				$compare_value += (float) WC()->cart->get_subtotal_tax();
+			}
 		}
 
 		if ('cart:total_quantity' === $condition['type']) {
@@ -189,6 +194,10 @@ final class Cart {
 			<input type="number" step="0.01" v-model="value" placeholder="<?php echo '0.00'; ?>" style="width: 80px!important;text-align:center">
 			<input type="number" step="0.01" v-model="value_two" placeholder="<?php echo '0.00'; ?>" v-if="'between' == operator || 'not_between' == operator" style="width: 80px!important;text-align:center">
 			<?php do_action('conditional_shipping_and_payment/cart_common_fields') ?>
+			<label style="align-self: center;" v-if="type == 'cart:subtotal'">
+				<input type="checkbox" v-model="subtoal_with_tax">
+				<?php esc_html_e('Including Tax', 'advanced-rule-based-shipping'); ?>
+			</label>
 		</template>
 	<?php
 	}
