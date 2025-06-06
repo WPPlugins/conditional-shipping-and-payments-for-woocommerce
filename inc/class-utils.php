@@ -65,11 +65,7 @@ class Utils {
 	 * @return boolean
 	 */
 	public static function license_activated() {
-		if (!class_exists('\Conditional_Shipping_And_Payment_Pro\Upgrade')) {
-			return false;
-		}
-
-		return \Conditional_Shipping_And_Payment_Pro\Upgrade::license_activated();
+		return function_exists('csapfw_fs') && csapfw_fs()->can_use_premium_code();
 	}
 
 	/**
@@ -392,7 +388,7 @@ class Utils {
 					$message = sprintf(
 						/* translators: %1$s: Link open, %2%s: Link close */
 						esc_html__('Please activate your license for unlock this feature. %1$sClick here%2$s for activate license.', 'conditional-shipping-and-payments-for-woocommerce'),
-						'<a href="#" class="btn-open-conditional-shipping-and-payments-license-form">',
+						'<a href="' . esc_url(menu_page_url('conditional-shipping-and-payments-for-woocommerce', false)) . '" target="_blank">',
 						'</a>'
 					);
 					echo wp_kses($message, array('a' => array('href' => true,  'target' => true, 'class' => true)));
