@@ -197,6 +197,9 @@ final class Main {
 
 		foreach ($rates as $rate_key => $rate) {
 			$method = \WC_Shipping_Zones::get_shipping_method($rate->get_instance_id());
+			if (!is_a($method, 'WC_Shipping_Method')) {
+				continue;
+			}
 
 			$settings_data = $method->get_option('conditional_shipping_and_payment_settings');
 			if (empty($settings_data)) {

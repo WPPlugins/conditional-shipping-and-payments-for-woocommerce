@@ -2,8 +2,8 @@
 Contributors: codiepress, repon.wp, zahabul
 Tags: woocommerce, conditional shipping, conditional payments, payment gateways, hide shipping methods
 Requires at least: 5.0
-Tested up to: 6.8
-Stable tag: 1.0.3
+Tested up to: 6.9
+Stable tag: 1.0.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -88,6 +88,9 @@ For any questions, issues, or feedback regarding the Conditional Shipping and Pa
 
 
 == Changelog ==
+
+= 1.0.4 =
+* Fixed a minor issue
 
 = 1.0.3 =
 * Added new license system
