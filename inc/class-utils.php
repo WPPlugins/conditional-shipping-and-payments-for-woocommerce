@@ -272,6 +272,13 @@ class Utils {
 				'priority' => 10,
 				'label' => __('First Purchase', 'conditional-shipping-and-payments-for-woocommerce'),
 			),
+
+			'others:shipping_methods' => array(
+				'group' => 'others',
+				'priority' => 10,
+				'method_type' => 'payment',
+				'label' => __('Shipping Methods', 'conditional-shipping-and-payments-for-woocommerce'),
+			)
 		));
 	}
 
@@ -281,14 +288,20 @@ class Utils {
 	 * @since 1.0.0
 	 * @return array
 	 */
-	public static function get_types_by_group($group) {
+	public static function get_types_by_group($group, $method_type = '') {
 		$group_types = [];
 		foreach (self::get_condition_types() as $key => $type) {
 			if ($group !== $type['group']) {
 				continue;
 			}
 
-			$group_types[$key] = $type;
+			if (empty($type['method_type'])) {
+				$group_types[$key] = $type;
+			}
+
+			if (!empty($method_type) && isset($type['method_type']) && $method_type == $type['method_type']) {
+				$group_types[$key] = $type;
+			}
 		}
 
 		uasort($group_types, function ($a, $b) {

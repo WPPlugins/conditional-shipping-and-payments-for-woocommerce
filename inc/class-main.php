@@ -70,6 +70,7 @@ final class Main {
 		require_once CONDITIONAL_SHIPPING_AND_PAYMENT_PATH . 'inc/class-condition-cart.php';
 		require_once CONDITIONAL_SHIPPING_AND_PAYMENT_PATH . 'inc/class-condition-date.php';
 		require_once CONDITIONAL_SHIPPING_AND_PAYMENT_PATH . 'inc/class-condition-user.php';
+		require_once CONDITIONAL_SHIPPING_AND_PAYMENT_PATH . 'inc/class-condition-others.php';
 		require_once CONDITIONAL_SHIPPING_AND_PAYMENT_PATH . 'inc/class-condition-cart-products.php';
 		require_once CONDITIONAL_SHIPPING_AND_PAYMENT_PATH . 'inc/class-condition-order-history.php';
 		require_once CONDITIONAL_SHIPPING_AND_PAYMENT_PATH . 'inc/class-condition-billing-shipping.php';
@@ -85,6 +86,7 @@ final class Main {
 		$this->conditions['cart'] = new Condition\Cart();
 		$this->conditions['date'] = new Condition\Date();
 		$this->conditions['user'] = new Condition\User();
+		$this->conditions['others'] = new Condition\Others();
 		$this->conditions['order_history'] = new Condition\Order_History();
 		$this->conditions['cart_products'] = new Condition\Cart_Products();
 		$this->conditions['billing_shipping'] = new Condition\Billing_Shipping();

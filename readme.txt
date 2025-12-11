@@ -3,13 +3,15 @@ Contributors: codiepress, repon.wp, zahabul
 Tags: woocommerce, conditional shipping, conditional payments, payment gateways, hide shipping methods
 Requires at least: 5.0
 Tested up to: 6.9
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
 Easily manage WooCommerce shipping & payment methods by cart, user roles, address & more. Enhance checkout with conditional shipping & payments.
 
 == Description ==  
+
+**The Conditional Payment Rule is not yet compatible with the latest version of WooCommerce. We are currently working on an update.**
 
 Looking for an easy way to **restrict shipping methods or payment gateways** in WooCommerce? The **Conditional Shipping and Payments for WooCommerce** plugin allows store owners to:  
 
@@ -63,9 +65,6 @@ A: Yes, you can disable payment methods based on customer roles, billing country
 **Q: Does this work with WooCommerce shipping zones?**  
 A: Yes, the plugin is fully compatible with WooCommerce shipping zones and classes.  
 
-**Q: Is this plugin compatible with WooCommerce multi-vendor plugins?**  
-A: Yes, it works with most multi-vendor plugins like Dokan and WCFM.  
-
 **Q: How do I set up conditional payment methods?**  
 A: Navigate to **WooCommerce > Settings > Payments** and add conditional rules for restricting payment gateways.  
 
@@ -88,6 +87,9 @@ For any questions, issues, or feedback regarding the Conditional Shipping and Pa
 
 
 == Changelog ==
+
+= 1.0.5 =
+* Optimized code
 
 = 1.0.4 =
 * Fixed a minor issue

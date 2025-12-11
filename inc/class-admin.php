@@ -312,6 +312,7 @@ final class Admin {
 	 * @return string
 	 */
 	public function shipping_and_payment_settings_html($html, $field_id, $args, $object) {
+		$GLOBALS['conditional_shipping_and_payment_method_type'] = $args['method_type'];
 		$settings_data = $object->get_option($field_id);
 		if (empty($settings_data)) {
 			if ('shipping' === $args['method_type']) {
@@ -379,14 +380,15 @@ final class Admin {
 			return;
 		}
 
-		$condition_groups = Utils::get_condition_groups(); ?>
+		$method_type = $GLOBALS['conditional_shipping_and_payment_method_type'];
 
+		$condition_groups = Utils::get_condition_groups(); ?>
 		<template id="component-conditional-shipping-and-payment-condition">
 			<fieldset class="condition-item">
 				<select v-model="type">
 					<?php
 					foreach ($condition_groups as $group_key => $group_label) {
-						$condition_types = Utils::get_types_by_group($group_key);
+						$condition_types = Utils::get_types_by_group($group_key, $method_type);
 						if (count($condition_types) == 0) {
 							continue;
 						}
@@ -396,8 +398,7 @@ final class Admin {
 							echo '<option value="' . esc_attr($key) . '">' . esc_html($condition_type['label']) . ' </option>';
 						}
 						echo '</optgroup>';
-					}
-					?>
+					} ?>
 				</select>
 
 				<?php do_action('conditional_shipping_and_payment/condition_templates'); ?>
@@ -409,6 +410,7 @@ final class Admin {
 			</fieldset>
 		</template>
 	<?php
+		unset($GLOBALS['conditional_shipping_and_payment_method_type']);
 	}
 
 	/**
