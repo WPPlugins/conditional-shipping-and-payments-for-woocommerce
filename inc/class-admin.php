@@ -48,7 +48,6 @@ final class Admin {
 		$object_slug = !empty($query_type[1]) ? $query_type[1] : '';
 
 
-
 		if ('taxonomy' == $object_type && !empty($object_slug)) {
 			$search_args = array('hide_empty' => false, 'taxonomy' => $object_slug);
 
@@ -121,6 +120,37 @@ final class Admin {
 			$results = array_map(function ($item) {
 				return array('id' => $item->ID, 'name' => $item->post_title);
 			}, $posts);
+		}
+
+
+		if ('shipping_zones' == $object_type) {
+			$zones = \WC_Shipping_Zones::get_zones();
+			$rest_world_zone = new \WC_Shipping_Zone(0);
+
+			$zones[] = array(
+				'id' => 0,
+				'zone_name' => esc_html__('Rest World', 'conditional-shipping-and-payments-for-woocommerce'),
+			);
+
+			foreach ($zones as $zone) {
+				$results[] = array('id' => $zone['id'], 'name' => $zone['zone_name']);
+			}
+		}
+
+		if ('shipping_rates' == $object_type && isset($_POST['parent-value'])) {
+			$zone_id = sanitize_text_field(wp_unslash($_POST['parent-value']));
+			$shipping_zone = new \WC_Shipping_Zone($zone_id);
+			$shipping_methods = $shipping_zone->get_shipping_methods(false, 'admin');
+
+			foreach ($shipping_methods as $shipping_method) {
+				$name = $shipping_method->get_title();
+				$name .= sprintf(' (%d)', $shipping_method->get_instance_id());
+
+				$results[] = array(
+					'name' => $name,
+					'id' => $shipping_method->get_instance_id(),
+				);
+			}
 		}
 
 		$results = apply_filters('conditional_shipping_and_payment/get_select2_data', $results, $query_type, $search_term);
@@ -380,7 +410,10 @@ final class Admin {
 			return;
 		}
 
-		$method_type = $GLOBALS['conditional_shipping_and_payment_method_type'];
+		$method_type = '';
+		if (isset($GLOBALS['conditional_shipping_and_payment_method_type'])) {
+			$method_type = $GLOBALS['conditional_shipping_and_payment_method_type'];
+		}
 
 		$condition_groups = Utils::get_condition_groups(); ?>
 		<template id="component-conditional-shipping-and-payment-condition">
@@ -408,6 +441,18 @@ final class Admin {
 					<a href="#" class="btn-condition-delete dashicons dashicons-no-alt" @click.prevent="delete_item()"></a>
 				</div>
 			</fieldset>
+		</template>
+
+		<template id="component-conditional-shipping-and-payment-select2-dropdown">
+			<span><!-- dont-remove-this-line-otherwise-show-error --></span>
+			<div class="loading-indicator" v-if="loading"></div>
+			<select
+				v-else
+				v-model="values"
+				ref="select2_dropdown"
+				:multiple="is_multiple">
+				<option v-for="value in hold_values" :value="value.id">{{value.name}}</option>
+			</select>
 		</template>
 	<?php
 		unset($GLOBALS['conditional_shipping_and_payment_method_type']);

@@ -273,6 +273,13 @@ class Utils {
 				'label' => __('First Purchase', 'conditional-shipping-and-payments-for-woocommerce'),
 			),
 
+			'others:shipping_rates' => array(
+				'group' => 'others',
+				'priority' => 5,
+				'method_type' => 'payment',
+				'label' => __('Shipping Rates', 'conditional-shipping-and-payments-for-woocommerce'),
+			),
+
 			'others:shipping_methods' => array(
 				'group' => 'others',
 				'priority' => 10,

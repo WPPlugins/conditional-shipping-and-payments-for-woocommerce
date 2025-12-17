@@ -3,9 +3,9 @@
 /**
  * Plugin Name: Conditional Shipping and Payments
  * Description: Conditional Shipping and Payments lets you show or hide payment and shipping options based on product, location, cart contents, customer and more.
- * Version: 1.0.5
- * Author: Repon Hossain
- * Author URI: https://workwithrepon.com
+ * Version: 1.0.6
+ * Author: Codiepress
+ * Author URI: https://codiepress.com/plugins/conditional-shipping-and-payments-pro-for-woocommerce/
  * Text Domain: conditional-shipping-and-payments-for-woocommerce
  * 
  * Requires Plugins: woocommerce
@@ -21,14 +21,11 @@ if (!defined('ABSPATH')) {
 }
 
 define('CONDITIONAL_SHIPPING_AND_PAYMENT_FILE', __FILE__);
-define('CONDITIONAL_SHIPPING_AND_PAYMENT_VERSION', '1.0.5');
+define('CONDITIONAL_SHIPPING_AND_PAYMENT_VERSION', '1.0.6');
 define('CONDITIONAL_SHIPPING_AND_PAYMENT_BASENAME', plugin_basename(__FILE__));
 define('CONDITIONAL_SHIPPING_AND_PAYMENT_URI', trailingslashit(plugins_url('/', __FILE__)));
 define('CONDITIONAL_SHIPPING_AND_PAYMENT_PATH', trailingslashit(plugin_dir_path(__FILE__)));
 define('CONDITIONAL_SHIPPING_AND_PAYMENT_PHP_MIN', '7.4.3');
-
-define('CONDITIONAL_SHIPPING_AND_PAYMENT_API_URI', 'https://codiepress.com');
-define('CONDITIONAL_SHIPPING_AND_PAYMENT_PLUGIN_ID', 1099);
 
 /**
  * Check PHP version. Show notice if version of PHP less than our 7.4.3 
