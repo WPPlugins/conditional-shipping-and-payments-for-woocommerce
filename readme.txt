@@ -1,9 +1,9 @@
 === Codiepress WooCommerce Conditional Shipping and Payments – Hide Shipping & Payment Methods ===
-Contributors: codiepress, repon.wp, zahabul
+Contributors: codiepress, repon.wp
 Tags: woocommerce, conditional shipping, conditional payments, payment gateways, hide shipping methods
 Requires at least: 5.0
-Tested up to: 6.9
-Stable tag: 1.0.6
+Tested up to: 7.2
+Stable tag: 1.0.7
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -22,6 +22,18 @@ Looking for an easy way to **restrict shipping methods or payment gateways** in 
 ✔ **Control shipping options dynamically** based on flexible rules.  
 
 This plugin is perfect for **WooCommerce store owners** who want to optimize the checkout experience by displaying only relevant shipping and payment options to customers.  
+
+### Looking for Complete Shipping & Checkout Control? Try ShipQora
+
+Take full control of your WooCommerce store's checkout logic with **[ShipQora - All-in-One Shipping Solution](https://wordpress.org/plugins/shipqora/)**.
+
+Whether you need to manage complex shipping rules or streamline your checkout flow, **ShipQora** allows you to:
+
+* **Configure Dynamic Shipping Rates:** Set up flexible, rule-based shipping options tailored to cart totals, weight, item quantity, or location.
+* **Control Shipping & Payment Visibility:** Easily hide or display specific shipping methods and payment options based on conditional logic.
+* **Optimize Order Rules:** Create tailored checkout conditions without writing a single line of code.
+
+Upgrade your store's flexibility and deliver a seamless checkout experience for every customer with **ShipQora**.
 
 ### **Key Features**  
 
@@ -87,6 +99,9 @@ For any questions, issues, or feedback regarding the Conditional Shipping and Pa
 
 
 == Changelog ==
+
+= 1.0.7 =
+* WordPress 7.1 Compatibility Check
 
 = 1.0.6 =
 * Optimized code

@@ -387,9 +387,43 @@ final class Admin {
 						<?php esc_html_e('Add condition', 'conditional-shipping-and-payments-for-woocommerce') ?>
 					</a>
 
+					<?php
+
+					require_once ABSPATH . 'wp-admin/includes/plugin.php';
+					$shipqora_plugin = 'shipqora/shipqora.php';
+
+					if (!is_plugin_active($shipqora_plugin)) : ?>
+						<div class="shipqora-suggest-notice">
+							<h3><a href="https://wordpress.org/plugins/shipqora" target="_blank">ShipQora</a> — All-in-One Shipping Solution for WooCommerce</h3>
+
+							<p>While this plugin lets you set basic rate hiding conditions, <strong>ShipQora</strong> offers a complete, <strong>all-in-one shipping suite</strong> to build advanced dynamic pricing, restrictions, and custom rates at checkout.</p>
+
+							<h4>Features List</h4>
+							<ol class="feature-list">
+								<li><strong>Hide Current Shipping Methods:</strong> Hide specific shipping methods automatically whenever your custom configured conditions are matched.</li>
+								<li><strong>Hide Other Shipping Methods:</strong> Keep your checkout tidy by hiding all other shipping methods when a primary selected method becomes available.</li>
+								<li><strong>Hide Payment Methods:</strong> Prevent payment conflicts by dynamically hiding specific payment gateways based on the customer's selected shipping method.</li>
+								<li><strong>Shipping Cost Adjustment:</strong> Easily increase, decrease, or override shipping rates on the fly to match complex pricing requirements.</li>
+								<li><strong>Cart-Based Shipping Cost:</strong> Calculate shipping fees dynamically based on cart subtotals, item quantities, total weight, or total package volume.</li>
+								<li><strong>Product-Based Shipping Cost:</strong> Apply dedicated, product-specific shipping surcharges or adjustments to selected methods when specific product rules are met.</li>
+							</ol>
+
+							<?php
+							if (isset(get_plugins()[$shipqora_plugin])) {
+								$activated_url = wp_nonce_url('plugins.php?action=activate&plugin=shipqora/shipqora.php&plugin_status=all&paged=1', 'activate-plugin_shipqora/shipqora.php');
+								echo '<a class="button" href="' . esc_url($activated_url) . '">Activate ShipQora Plugin</a>';
+							} else {
+								echo '<a class="button" href="' . esc_url(wp_nonce_url(self_admin_url('update.php?action=install-plugin&plugin=shipqora'), 'install-plugin_shipqora')) . '">Install ShipQora Plugin</a>';
+							} ?>
+						</div>
+					<?php endif; ?>
+
+
 					<div style="margin-top: 20px"></div>
 
 					<?php do_action('conditional_shipping_and_payment/method_' . $args['method_type'] . '/after_conditions') ?>
+
+
 				</div>
 			</td>
 		</tr>
